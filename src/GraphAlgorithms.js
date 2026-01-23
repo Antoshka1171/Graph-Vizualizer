@@ -4,28 +4,40 @@ class GraphAlgorithms {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  static async bfs(graph, startNodeId, onUpdate) {
-    // TODO: Implement BFS
-    // Example structure:
-    // const visited = new Set();
-    // const queue = [startNodeId];
-    // 
-    // while (queue.length > 0) {
-    //   const current = queue.shift();
-    //   if (visited.has(current)) continue;
-    //   
-    //   visited.add(current);
-    //   onUpdate({ visitedNodes: new Set(visited), currentNode: current });
-    //   await this.sleep(800);
-    //   
-    //   const neighbors = graph.getNeighbors(current);
-    //   queue.push(...neighbors.map(n => n.id).filter(id => !visited.has(id)));
-    // }
-    // 
-    // onUpdate({ currentNode: null });
-    
-    console.log('BFS not implemented yet');
-    alert('TODO: Implement BFS algorithm');
+  static async bfs(graph, startNodeId, onUpdate) {  
+    const visited = new Set(); 
+    const q = [startNodeId]; 
+    let lvl = 0; 
+    const nodeLevels = new Map(); 
+
+    while (q.length > 0) {
+      lvl += 1; 
+      for(let i = 0; i < q.length; i++){
+        const nodeId = q.shift(); 
+        if (visited.has(nodeId)) {
+          continue; 
+        }
+        visited.add(nodeId); 
+        nodeLevels.set(nodeId, lvl); 
+        onUpdate({visitedNodes: new Set(visited), currentNode: nodeId, nodeLevels: new Map(nodeLevels)});
+
+        await this.sleep(800);
+
+        const neighbors = graph.getNeighbors(nodeId); 
+
+        neighbors.forEach(neihbor => {
+          if(!visited.has(neighbors)){
+            queue.push(neighbors.id); 
+          }
+        });
+
+      }
+    }
+
+    onUpdate({ 
+      currentNode: null,
+      nodeLevels: new Map(nodeLevels)
+    });
   }
 
   static async dfs(graph, startNodeId, onUpdate) {
