@@ -103,8 +103,8 @@ class GraphRenderer {
       '#a78bfa', // Level 9 - Light Purple
     ];
 
-    const colorIndex = Math.min(level, colors.length - 1);
-    return colors[level];
+    const colorIndex = level % 10; 
+    return colors[colorIndex];
   }
 
   drawArrow(fromX, fromY, toX, toY) {
