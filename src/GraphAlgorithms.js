@@ -11,27 +11,35 @@ class GraphAlgorithms {
     const nodeLevels = new Map(); 
 
     while (q.length > 0) {
-      lvl += 1; 
-      for(let i = 0; i < q.length; i++){
+      const lvlSize = q.length; 
+      for(let i = 0; i < lvlSize; i++){
         const nodeId = q.shift(); 
+
         if (visited.has(nodeId)) {
           continue; 
         }
+
         visited.add(nodeId); 
         nodeLevels.set(nodeId, lvl); 
-        onUpdate({visitedNodes: new Set(visited), currentNode: nodeId, nodeLevels: new Map(nodeLevels)});
+        
+        onUpdate({
+          visitedNodes: new Set(visited), 
+          currentNode: nodeId, 
+          nodeLevels: new Map(nodeLevels)
+        });
 
         await this.sleep(800);
 
         const neighbors = graph.getNeighbors(nodeId); 
 
-        neighbors.forEach(neihbor => {
-          if(!visited.has(neighbors)){
-            queue.push(neighbors.id); 
+        neighbors.forEach(neighbor => {
+          if(!visited.has(neighbor.id) && !q.includes(neighbor.id)){
+            q.push(neighbor.id); 
           }
         });
 
       }
+      lvl += 1; 
     }
 
     onUpdate({ 

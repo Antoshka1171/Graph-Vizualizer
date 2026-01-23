@@ -46,25 +46,26 @@ class GraphRenderer {
       const isEnd = endNode === node.id;
       const isVisited = visitedNodes.has(node.id);
       const isCurrent = currentNode === node.id;
-      const nodeLevels = nodeLevels.get(node.id);  
+      const nodeLevel = nodeLevels.get(node.id);  
+      // console.log("NodeId = ", node.id, "NodeLevel = ", nodeLevel); 
 
       this.ctx.beginPath();
       this.ctx.arc(node.x, node.y, 25, 0, 2 * Math.PI);
 
       if (isCurrent) {
         this.ctx.fillStyle = '#ffe600';
-      } else if (isStart) {
+      } else if (isStart || nodeLevel === 0) {
         this.ctx.fillStyle = '#10b981';
       } else if (isEnd) {
         this.ctx.fillStyle = '#ef4444';
-      } else if (isVisited && nodeLevels !== undefined) {
-        this.ctx.fillStyle = getLevelColor(nodeLevels); 
+      } else if (isVisited && nodeLevel !== undefined) {
+        this.ctx.fillStyle = this.getLevelColor(nodeLevel); 
       } else if (isVisited) {
         this.ctx.fillStyle = '#8b5cf6';
       } else if (isSelected) {
         this.ctx.fillStyle = '#ffe600';
       } else {
-        this.ctx.fillStyle = '#ffffff';
+        this.ctx.fillStyle = '#1e293b';
       }
 
       this.ctx.fill();
@@ -90,19 +91,20 @@ class GraphRenderer {
 
   getLevelColor(level){
     const colors = [
-      '#9333ea', 
-      '#a855f7', 
-      '#c084fc', 
-      '#e879f9', 
-      '#f0abfc', 
-      '#fbbf24', 
-      '#fb923c', 
-      '#f97316', 
-      '#ef4444',
+      '#3b82f6', // Level 0 - Bright Blue
+      '#8b5cf6', // Level 1 - Purple
+      '#ec4899', // Level 2 - Pink
+      '#f59e0b', // Level 3 - Amber/Orange
+      '#5205b6', // Level 4 - Emerald Green
+      '#06b6d4', // Level 5 - Cyan
+      '#6366f1', // Level 6 - Indigo
+      '#f43f5e', // Level 7 - Rose/Red
+      '#84cc16', // Level 8 - Lime Green
+      '#a78bfa', // Level 9 - Light Purple
     ];
 
-    return colors[level % 10]; 
-    
+    const colorIndex = Math.min(level, colors.length - 1);
+    return colors[level];
   }
 
   drawArrow(fromX, fromY, toX, toY) {

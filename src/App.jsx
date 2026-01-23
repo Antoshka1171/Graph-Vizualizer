@@ -152,6 +152,7 @@ const GraphVisualizer = () => {
     setStartNode(null);
     setEndNode(null);
     setVisitedNodes(new Set());
+    setNodeLevels(new Map()); 
     setCurrentNode(null);
     setHighlightedEdges([]);
     forceUpdate({});
@@ -163,10 +164,11 @@ const GraphVisualizer = () => {
     setIsPlaying(true);
     const start = startNode !== null ? startNode : graph.nodes[0].id;
 
-    const onUpdate = ({ visitedNodes, currentNode, path, highlightedEdges }) => {
+    const onUpdate = ({ visitedNodes, currentNode, path, highlightedEdges, nodeLevels }) => {
       if (visitedNodes) setVisitedNodes(visitedNodes);
       if (currentNode !== undefined) setCurrentNode(currentNode);
       if (highlightedEdges) setHighlightedEdges(highlightedEdges);
+      if (nodeLevels) setNodeLevels(nodeLevels);
     };
 
     try {
