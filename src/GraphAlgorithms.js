@@ -21,7 +21,7 @@ class GraphAlgorithms {
 
         visited.add(nodeId); 
         nodeLevels.set(nodeId, lvl); 
-        
+
         onUpdate({
           visitedNodes: new Set(visited), 
           currentNode: nodeId, 
@@ -49,9 +49,59 @@ class GraphAlgorithms {
   }
 
   static async dfs(graph, startNodeId, onUpdate) {
-    // TODO: Implement DFS
-    console.log('DFS not implemented yet');
-    alert('TODO: Implement DFS algorithm');
+    
+    let pass = 1;
+    const visited = new Set();
+    const nodePasses = new Map();
+
+    const traversal = async (nodeId, currentPass) => {
+      if(visited.has(nodeId)){
+        return; 
+      }
+
+      visited.add(nodeId);
+      nodePasses.set(nodeId, currentPass); 
+
+      onUpdate({
+        visitedNodes: new Set(visited), 
+        currentNode: nodeId, 
+        nodeLevels: new Map(nodePasses)  
+      });
+
+      await this.sleep(800); 
+
+      const neighbors = graph.getNeighbors(nodeId);
+      const unvisited = []; 
+
+      neighbors.forEach(neighbor => {
+        if(!visited.has(neighbor.id)){
+          unvisited.push(neighbor)
+        }
+      });
+
+      if(unvisited.length === 0){
+        pass += 1; 
+        return; 
+      }
+
+      for(let i = 0; i < unvisited.length; i++){
+        const neighbor = unvisited[i].id; 
+        if(i === 0){
+          await traversal(unvisited[i].id, currentPass); 
+        }
+        await traversal(unvisited[i].id, pass++); 
+        
+      }
+
+    };
+
+    await traversal(startNodeId, pass); 
+
+    onUpdate({ 
+      currentNode: null,
+      nodeLevels: new Map(nodePasses)
+    });
+
   }
 
   static async dijkstra(graph, startNodeId, endNodeId, onUpdate) {
