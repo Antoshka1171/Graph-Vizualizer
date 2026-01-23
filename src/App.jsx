@@ -17,6 +17,7 @@ const GraphVisualizer = () => {
   const [currentNode, setCurrentNode] = useState(null);
   const [highlightedEdges, setHighlightedEdges] = useState([]);
   const [, forceUpdate] = useState({});
+  const [nodeLevels, setNodeLevels] = useState(new Map()); 
   
   const canvasRef = useRef(null);
   const rendererRef = useRef(null);
@@ -45,10 +46,11 @@ const GraphVisualizer = () => {
         visitedNodes,
         currentNode,
         highlightedEdges,
-        connectingFrom
+        connectingFrom,
+        nodeLevels
       );
     }
-  }, [graph.nodes, graph.edges, selectedNode, connectingFrom, startNode, endNode, visitedNodes, currentNode, highlightedEdges]);
+  }, [graph.nodes, graph.edges, selectedNode, connectingFrom, startNode, endNode, visitedNodes, currentNode, highlightedEdges, nodeLevels]);
 
   const getClickedNode = (x, y) => {
     return graph.nodes.find(node =>
@@ -190,6 +192,7 @@ const GraphVisualizer = () => {
     setVisitedNodes(new Set());
     setCurrentNode(null);
     setHighlightedEdges([]);
+    setNodeLevels(new Map()); 
   };
 
   return (
@@ -313,7 +316,7 @@ const GraphVisualizer = () => {
               onContextMenu={handleCanvasRightClick}
               onDoubleClick={handleCanvasDoubleClick}
               className="border-2 border-slate-300 rounded-lg cursor-crosshair bg-slate-50"
-              style={{ maxWidth: '100%', maxHeight: '600px' }}
+              style={{ maxWidth: '100%', maxHeight: '600px', border: '2px solid black' }}
             />
           </div>
           

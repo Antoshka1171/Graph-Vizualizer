@@ -39,13 +39,14 @@ class GraphRenderer {
     });
   }
 
-  drawNodes(nodes, selectedNode, startNode, endNode, visitedNodes = new Set(), currentNode = null) {
+  drawNodes(nodes, selectedNode, startNode, endNode, visitedNodes = new Set(), currentNode = null, nodeLevels = new Map()) {
     nodes.forEach(node => {
       const isSelected = selectedNode === node.id;
       const isStart = startNode === node.id;
       const isEnd = endNode === node.id;
       const isVisited = visitedNodes.has(node.id);
       const isCurrent = currentNode === node.id;
+      const nodeLevels = nodeLevels.get(node.id);  
 
       this.ctx.beginPath();
       this.ctx.arc(node.x, node.y, 25, 0, 2 * Math.PI);
@@ -56,12 +57,14 @@ class GraphRenderer {
         this.ctx.fillStyle = '#10b981';
       } else if (isEnd) {
         this.ctx.fillStyle = '#ef4444';
+      } else if (isVisited && nodeLevels !== undefined) {
+        this.ctx.fillStyle = getLevelColor(nodeLevels); 
       } else if (isVisited) {
         this.ctx.fillStyle = '#8b5cf6';
       } else if (isSelected) {
         this.ctx.fillStyle = '#ffe600';
       } else {
-        this.ctx.fillStyle = '#3b82f6';
+        this.ctx.fillStyle = '#ffffff';
       }
 
       this.ctx.fill();
@@ -85,6 +88,23 @@ class GraphRenderer {
     });
   }
 
+  getLevelColor(level){
+    const colors = [
+      '#9333ea', 
+      '#a855f7', 
+      '#c084fc', 
+      '#e879f9', 
+      '#f0abfc', 
+      '#fbbf24', 
+      '#fb923c', 
+      '#f97316', 
+      '#ef4444',
+    ];
+
+    return colors[level % 10]; 
+    
+  }
+
   drawArrow(fromX, fromY, toX, toY) {
     const headlen = 10;
     const angle = Math.atan2(toY - fromY, toX - fromX);
@@ -105,10 +125,10 @@ class GraphRenderer {
     this.ctx.stroke();
   }
 
-  render(graph, selectedNode, startNode, endNode, visitedNodes, currentNode, highlightedEdges, connectingFrom) {
+  render(graph, selectedNode, startNode, endNode, visitedNodes, currentNode, highlightedEdges, connectingFrom, nodeLevels) {
     this.clear();
     this.drawEdges(graph.edges, graph.nodes, highlightedEdges);
-    this.drawNodes(graph.nodes, connectingFrom || selectedNode, startNode, endNode, visitedNodes, currentNode);
+    this.drawNodes(graph.nodes, connectingFrom || selectedNode, startNode, endNode, visitedNodes, currentNode, nodeLevels);
   }
 }
 
