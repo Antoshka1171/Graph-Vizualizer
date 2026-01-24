@@ -67,7 +67,7 @@ const GraphVisualizer = () => {
     const clickedNode = getClickedNode(x, y);
 
     if (clickedNode) {
-      if (connectingFrom) {
+      if (connectingFrom !== null) {
         if (connectingFrom !== clickedNode.id) {
           const label = mode === 'fsm' ? prompt('Enter transition symbol:') || '' : null;
           const weight = mode === 'graph' ? prompt('Enter edge weight (leave empty for 1):') : null;
@@ -81,6 +81,7 @@ const GraphVisualizer = () => {
           forceUpdate({});
         }
         setConnectingFrom(null);
+        setSelectedNode(null);
       } else {
         setSelectedNode(clickedNode.id);
       }
@@ -132,7 +133,7 @@ const GraphVisualizer = () => {
   const startConnecting = () => {
     if (selectedNode !== null) {
       setConnectingFrom(selectedNode);
-      setSelectedNode(null);
+      
     }
   };
 
