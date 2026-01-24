@@ -3,6 +3,7 @@ import { Play, Trash2, RotateCcw, Plus } from "lucide-react";
 import GraphManager from './GraphManager';
 import GraphRenderer from './GraphRenderer';
 import GraphAlgorithms from './GraphAlgorithms';
+import algorithmExplanations from './explanations';
 
 const GraphVisualizer = () => {
   const [graph] = useState(() => new GraphManager());
@@ -190,6 +191,68 @@ const GraphVisualizer = () => {
     setIsPlaying(false);
   };
 
+  const ExplanationPanel = ({ algorithm, mode }) => {
+    const explanation = mode === 'fsm' 
+      ? algorithmExplanations.fsm 
+      : algorithmExplanations[algorithm];
+    
+    if (!explanation) return null;
+
+    return (
+      <div className="bg-white rounded-xl shadow-lg p-6">
+        <h2 className="text-2xl font-bold text-slate-800 mb-3">
+          {explanation.title}
+        </h2>
+        
+        <p className="text-slate-700 mb-4">
+          {explanation.description}
+        </p>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 className="text-lg font-semibold text-slate-800 mb-2">
+              How It Works
+            </h3>
+            <ol className="list-decimal list-inside space-y-1 text-slate-600">
+              {explanation.howItWorks.map((step, index) => (
+                <li key={index} className="text-sm">{step}</li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div className="mt-4 grid md:grid-cols-2 gap-4">
+          <div className="bg-blue-50 p-3 rounded-lg">
+            <h4 className="font-semibold text-blue-900 text-sm mb-1">
+              Time Complexity
+            </h4>
+            <p className="text-blue-800 text-sm font-mono">
+              {explanation.complexity.time}
+            </p>
+          </div>
+
+          <div className="bg-purple-50 p-3 rounded-lg">
+            <h4 className="font-semibold text-purple-900 text-sm mb-1">
+              Space Complexity
+            </h4>
+            <p className="text-purple-800 text-sm font-mono">
+              {explanation.complexity.space}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 bg-amber-50 p-3 rounded-lg border border-amber-200">
+          <h4 className="font-semibold text-amber-900 text-sm mb-1">
+            Color Guide
+          </h4>
+          <p className="text-amber-800 text-sm">
+            {explanation.colorMeaning}
+          </p>
+        </div>
+      </div>
+    );
+  };
+
   const resetVisualization = () => {
     setVisitedNodes(new Set());
     setCurrentNode(null);
@@ -198,7 +261,7 @@ const GraphVisualizer = () => {
   };
 
   return (
-    <div className="w-full h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+    <div className="w-full min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
       <div className="max-w-7xl mx-auto h-full flex flex-col gap-4">
         
         <div className="bg-white rounded-xl shadow-lg p-6">
@@ -328,6 +391,9 @@ const GraphVisualizer = () => {
             {startNode !== null && <div>Start: {graph.getNode(startNode)?.label}</div>}
             {endNode !== null && <div>End: {graph.getNode(endNode)?.label}</div>}
           </div>
+
+          <ExplanationPanel algorithm={algorithm} mode={mode} />
+
         </div>
       </div>
     </div>
