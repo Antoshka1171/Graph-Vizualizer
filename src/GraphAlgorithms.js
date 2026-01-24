@@ -1,4 +1,6 @@
 // Algorithm implementations
+import PriorityQueue from './PriorityQueue';  
+
 class GraphAlgorithms {
   static sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -105,9 +107,7 @@ class GraphAlgorithms {
   }
 
   static async dijkstra(graph, startNodeId, endNodeId, onUpdate) {
-    // TODO: Implement Dijkstra's algorithm
-    console.log('Dijkstra not implemented yet');
-    alert('TODO: Implement Dijkstra\'s algorithm');
+    const pq = new PriorityQueue(); 
   }
 
   static async prim(graph, startNodeId, onUpdate) {
