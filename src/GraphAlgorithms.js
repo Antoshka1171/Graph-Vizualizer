@@ -108,6 +108,53 @@ class GraphAlgorithms {
 
   static async dijkstra(graph, startNodeId, endNodeId, onUpdate) {
     const pq = new PriorityQueue(); 
+    const dist = new Array(graph.nodes.length).fill(Number.POSITIVE_INFINITY); 
+    const prev = new Array(graph.nodes.length).fill(-1); 
+    const visited = new Set(); 
+    const edges = new Set(); 
+
+    dist[startNodeId] = 0; 
+    prev[startNodeId] = 0; 
+    pq.enqueue(startNodeId, 0); 
+
+    while(!pq.isEmpty()){
+      const {value: n, priority: d} = pq.dequeue();
+
+      if(visited.has(n)){
+        continue; 
+      }
+
+      visited.add(n); 
+
+      onUpdate({
+        visitedNodes: new Set(visited),
+        currentNode: n
+      });
+
+      if (n === endNodeId) break;
+
+      if(d > dist[n]) continue; 
+
+      const neighbors = graph.getNeighbors(n); 
+
+      neighbors.forEach(neighbor => {
+
+        const {id: neighborId, weight: edgeWeight} = neighbor; 
+        const neightborDist = dist[n] + edgeWeight; 
+        
+        if(dist[neighborId] > dist[n] + neightborDist){
+          dist[neighborId] = neightborDist; 
+          prev[neighborId] = n;
+          pq.enqueue(neighborId, neightborDist); 
+        }
+      });
+    }
+
+    // if(endNodeId !== null && visited.has(endNodeId)){
+    //   const path = [];
+
+    // }
+
   }
 
   static async prim(graph, startNodeId, onUpdate) {
