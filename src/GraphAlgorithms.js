@@ -131,7 +131,12 @@ class GraphAlgorithms {
         currentNode: n
       });
 
-      if (n === endNodeId) break;
+      await this.sleep(800);
+
+      if (n === endNodeId){
+        console.log(dist[n]); 
+        break; 
+      }
 
       if(d > dist[n]) continue; 
 
@@ -150,10 +155,10 @@ class GraphAlgorithms {
       });
     }
 
-    // if(endNodeId !== null && visited.has(endNodeId)){
-    //   const path = [];
-
-    // }
+    if(endNodeId !== null && visited.has(endNodeId)){
+      const path = [];
+      
+    }
 
   }
 
