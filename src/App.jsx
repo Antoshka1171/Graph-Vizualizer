@@ -83,7 +83,11 @@ const GraphVisualizer = () => {
         setConnectingFrom(null);
         setSelectedNode(clickedNode.id);
       } else {
-        setSelectedNode(clickedNode.id);
+        if(selectedNode === clickedNode.id){
+          setSelectedNode(null);
+        } else {
+          setSelectedNode(clickedNode.id);
+        }
       }
     } else if (!connectingFrom) {
       const nodeId = graph.nodes.length;
