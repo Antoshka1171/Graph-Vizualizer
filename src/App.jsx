@@ -76,12 +76,12 @@ const GraphVisualizer = () => {
             clickedNode.id,
             weight || '1',
             label,
-            mode === 'fsm' || algorithm === 'dijkstra'
+            mode === 'fsm' //|| algorithm === 'dijkstra'
           );
           forceUpdate({});
         }
         setConnectingFrom(null);
-        setSelectedNode(null);
+        setSelectedNode(clickedNode.id);
       } else {
         setSelectedNode(clickedNode.id);
       }
@@ -101,18 +101,29 @@ const GraphVisualizer = () => {
     const y = e.clientY - rect.top;
 
     const clickedNode = getClickedNode(x, y);
+    if (clickedNode == null) return;
+    const id = clickedNode.id; 
 
-    if (clickedNode) {
-      if (startNode === clickedNode.id) {
-        setStartNode(null);
-      } else if (endNode === clickedNode.id) {
-        setEndNode(null);
-      } else if (!startNode) {
-        setStartNode(clickedNode.id);
-      } else {
-        setEndNode(clickedNode.id);
-      }
+    if (startNode === id) {
+      setStartNode(null);
+      return;
     }
+    if (endNode === id) {
+      setEndNode(null);
+      return;
+    }
+
+    if (endNode === null) {
+      if (startNode === null) {
+        setStartNode(id);
+      } else {
+        setEndNode(id);
+      }
+      return;
+    }
+
+    setStartNode(id);
+    setEndNode(null);
   };
 
   const handleCanvasDoubleClick = (e) => {
@@ -133,7 +144,6 @@ const GraphVisualizer = () => {
   const startConnecting = () => {
     if (selectedNode !== null) {
       setConnectingFrom(selectedNode);
-      
     }
   };
 
