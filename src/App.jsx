@@ -192,6 +192,15 @@ const GraphVisualizer = () => {
     };
 
     try {
+
+      if (algorithm !== 'dijkstra') {
+        setDijkstraDist([]);
+        setHighlightedEdges([]);
+      }
+      if (algorithm !== 'prim' && algorithm !== 'kruskal') {
+        setHighlightedEdges([]);
+      }
+
       if (algorithm === 'bfs') {
         await GraphAlgorithms.bfs(graph, start, onUpdate);
       } else if (algorithm === 'dfs') {
@@ -203,12 +212,22 @@ const GraphVisualizer = () => {
       } else if (algorithm === 'kruskal') {
         await GraphAlgorithms.kruskal(graph, onUpdate);
       }
+      
     } catch (error) {
       console.error('Algorithm error:', error);
     }
 
     setIsPlaying(false);
   };
+
+  const resetVisualization = () => {
+    setVisitedNodes(new Set());
+    setCurrentNode(null);
+    setHighlightedEdges([]);
+    setNodeLevels(new Map()); 
+    setDijkstraDist([]);
+  };
+
 
   const ExplanationPanel = ({ algorithm, mode }) => {
     const explanation = mode === 'fsm' 
@@ -270,14 +289,6 @@ const GraphVisualizer = () => {
         </div>
       </div>
     );
-  };
-
-  const resetVisualization = () => {
-    setVisitedNodes(new Set());
-    setCurrentNode(null);
-    setHighlightedEdges([]);
-    setNodeLevels(new Map()); 
-    setDijkstraDistances(new Map());
   };
 
   return (

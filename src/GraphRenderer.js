@@ -11,7 +11,6 @@ class GraphRenderer {
 
   drawEdges(edges, nodes, highlightedEdges = []) {
     edges.forEach(edge => {
-      console.log(edge); 
       const fromNode = nodes.find(n => n.id === edge.from);
       const toNode = nodes.find(n => n.id === edge.to);
       if (!fromNode || !toNode) return;
