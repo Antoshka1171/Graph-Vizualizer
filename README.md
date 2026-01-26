@@ -22,9 +22,8 @@ The goal of this project is to make abstract graph concepts easier to understand
 ### Installing
 
 1. Clone the repository:
-```bash
 git clone https://github.com/your-username/graph-visualizer.git
 
-2. npm run dev
+3. npm run dev
 
-3. open local host in browser 
+4. open local host in browser 
