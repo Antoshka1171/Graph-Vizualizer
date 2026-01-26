@@ -12,8 +12,6 @@ The goal of this project is to make abstract graph concepts easier to understand
 
 ---
 
-## Getting Started
-
 ### Dependencies
 
 - **Node.js**
