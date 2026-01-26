@@ -111,10 +111,11 @@ class GraphAlgorithms {
     const dist = new Array(graph.nodes.length).fill(Number.POSITIVE_INFINITY); 
     const prev = new Array(graph.nodes.length).fill(-1); 
     const visited = new Set(); 
-    const edges = new Set(); 
+    const pathNodes = new Map(); 
+    const highlightedEdges = [];
 
     dist[startNodeId] = 0; 
-    prev[startNodeId] = 0; 
+    prev[startNodeId] = -1; 
     pq.enqueue(startNodeId, 0); 
 
     while(!pq.isEmpty()){
@@ -128,7 +129,8 @@ class GraphAlgorithms {
 
       onUpdate({
         visitedNodes: new Set(visited),
-        currentNode: n
+        currentNode: n,
+        distances: [...dist] 
       });
 
       await this.sleep(800);
@@ -147,7 +149,7 @@ class GraphAlgorithms {
         const {id: neighborId, weight: edgeWeight} = neighbor; 
         const neightborDist = dist[n] + edgeWeight; 
         
-        if(dist[neighborId] > dist[n] + neightborDist){
+        if(dist[neighborId] > neightborDist){
           dist[neighborId] = neightborDist; 
           prev[neighborId] = n;
           pq.enqueue(neighborId, neightborDist); 
@@ -157,7 +159,36 @@ class GraphAlgorithms {
 
     if(endNodeId !== null && visited.has(endNodeId)){
       const path = [];
-      
+      let curr = endNodeId; 
+
+      while(curr !== -1 && curr !== startNodeId){
+        path.unshift(curr); 
+        const parent = prev[curr]; 
+
+        if (parent !== -1) {
+          highlightedEdges.push({ from: parent, to: curr });
+          pathNodes.set(curr, 3); 
+        }
+
+        curr = parent;
+      }
+
+      path.unshift(startNodeId); 
+
+      onUpdate({
+        visitedNodes: new Set(visited),
+        currentNode: null,
+        nodeLevels: new Map(pathNodes), 
+        highlightedEdges: highlightedEdges,
+        path: path,
+        distances: [...dist]
+      });
+    } else {
+      onUpdate({
+        currentNode: null,
+        nodeLevels: new Map(nodeLevels),
+        highlightedEdges: []
+      });
     }
 
   }

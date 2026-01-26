@@ -11,13 +11,19 @@ class GraphRenderer {
 
   drawEdges(edges, nodes, highlightedEdges = []) {
     edges.forEach(edge => {
+      console.log(edge); 
       const fromNode = nodes.find(n => n.id === edge.from);
       const toNode = nodes.find(n => n.id === edge.to);
       if (!fromNode || !toNode) return;
 
-      const isHighlighted = highlightedEdges.some(
-        he => (he.from === edge.from && he.to === edge.to)
-      );
+      const isHighlighted = highlightedEdges.some(he => {
+      if (edge.directed) {
+        return he.from === edge.from && he.to === edge.to;
+      } else {
+        return (he.from === edge.from && he.to === edge.to) ||
+               (he.from === edge.to && he.to === edge.from);
+      }
+    });
 
       this.ctx.beginPath();
       this.ctx.strokeStyle = isHighlighted ? '#10b981' : '#64748b';
@@ -39,15 +45,16 @@ class GraphRenderer {
     });
   }
 
-  drawNodes(nodes, selectedNode, startNode, endNode, visitedNodes = new Set(), currentNode = null, nodeLevels = new Map()) {
+  drawNodes(nodes, selectedNode, startNode, endNode, visitedNodes = new Set(), 
+            currentNode = null, nodeLevels = new Map(), distances = []) {
     nodes.forEach(node => {
       const isSelected = selectedNode === node.id;
       const isStart = startNode === node.id;
       const isEnd = endNode === node.id;
       const isVisited = visitedNodes.has(node.id);
       const isCurrent = currentNode === node.id;
-      const nodeLevel = nodeLevels.get(node.id);  
-      // console.log("NodeId = ", node.id, "NodeLevel = ", nodeLevel); 
+      const nodeLevel = nodeLevels.get(node.id); 
+      const dist = distances[node.id];  
 
       this.ctx.beginPath();
       this.ctx.arc(node.x, node.y, 25, 0, 2 * Math.PI);
@@ -79,6 +86,22 @@ class GraphRenderer {
       this.ctx.textBaseline = 'middle';
       this.ctx.fillText(node.label, node.x, node.y);
 
+      if (dist !== undefined && dist !== Infinity) {
+        this.ctx.fillStyle = '#1e293b';
+        this.ctx.font = 'bold 14px sans-serif';
+        this.ctx.textAlign = 'center';
+        this.ctx.fillText(
+          `dist=${dist}`,
+          node.x,
+          node.y + 38
+        );
+      } else if (dist === Infinity) {
+        this.ctx.fillStyle = '#1e293b';
+        this.ctx.font = 'bold 14px sans-serif';
+        this.ctx.textAlign = 'center';
+        this.ctx.fillText('dist=∞', node.x, node.y + 38);
+      }
+
       if (node.accepting) {
         this.ctx.beginPath();
         this.ctx.arc(node.x, node.y, 30, 0, 2 * Math.PI);
@@ -91,16 +114,16 @@ class GraphRenderer {
 
   getLevelColor(level){
     const colors = [
-      '#3b82f6', // Level 0 - Bright Blue
-      '#8b5cf6', // Level 1 - Purple
-      '#ec4899', // Level 2 - Pink
-      '#f59e0b', // Level 3 - Amber/Orange
-      '#5205b6', // Level 4 - Emerald Green
-      '#06b6d4', // Level 5 - Cyan
-      '#6366f1', // Level 6 - Indigo
-      '#f43f5e', // Level 7 - Rose/Red
-      '#84cc16', // Level 8 - Lime Green
-      '#a78bfa', // Level 9 - Light Purple
+      '#3b82f6', 
+      '#8b5cf6', 
+      '#ec4899', 
+      '#f59e0b', 
+      '#5205b6', 
+      '#06b6d4', 
+      '#6366f1', 
+      '#f43f5e', 
+      '#84cc16', 
+      '#a78bfa', 
     ];
 
     const colorIndex = level % 10; 
@@ -127,10 +150,10 @@ class GraphRenderer {
     this.ctx.stroke();
   }
 
-  render(graph, selectedNode, startNode, endNode, visitedNodes, currentNode, highlightedEdges, connectingFrom, nodeLevels) {
+  render(graph, selectedNode, startNode, endNode, visitedNodes, currentNode, highlightedEdges, connectingFrom, nodeLevels, distances) {
     this.clear();
     this.drawEdges(graph.edges, graph.nodes, highlightedEdges);
-    this.drawNodes(graph.nodes, connectingFrom || selectedNode, startNode, endNode, visitedNodes, currentNode, nodeLevels);
+    this.drawNodes(graph.nodes, connectingFrom || selectedNode, startNode, endNode, visitedNodes, currentNode, nodeLevels, distances);
   }
 }
 

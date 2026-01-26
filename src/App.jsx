@@ -19,6 +19,7 @@ const GraphVisualizer = () => {
   const [highlightedEdges, setHighlightedEdges] = useState([]);
   const [, forceUpdate] = useState({});
   const [nodeLevels, setNodeLevels] = useState(new Map()); 
+  const [dijkstraDist, setDijkstraDist] = useState([]); 
   
   const canvasRef = useRef(null);
   const rendererRef = useRef(null);
@@ -48,10 +49,12 @@ const GraphVisualizer = () => {
         currentNode,
         highlightedEdges,
         connectingFrom,
-        nodeLevels
+        nodeLevels,
+        dijkstraDist,
       );
     }
-  }, [graph.nodes, graph.edges, selectedNode, connectingFrom, startNode, endNode, visitedNodes, currentNode, highlightedEdges, nodeLevels]);
+  }, [graph.nodes, graph.edges, selectedNode, connectingFrom, startNode, 
+    endNode, visitedNodes, currentNode, highlightedEdges, nodeLevels, dijkstraDist,]);
 
   const getClickedNode = (x, y) => {
     return graph.nodes.find(node =>
@@ -180,11 +183,12 @@ const GraphVisualizer = () => {
     setIsPlaying(true);
     const start = startNode !== null ? startNode : graph.nodes[0].id;
 
-    const onUpdate = ({ visitedNodes, currentNode, path, highlightedEdges, nodeLevels }) => {
+    const onUpdate = ({ visitedNodes, currentNode, path, highlightedEdges, nodeLevels, distances }) => {
       if (visitedNodes) setVisitedNodes(visitedNodes);
       if (currentNode !== undefined) setCurrentNode(currentNode);
       if (highlightedEdges) setHighlightedEdges(highlightedEdges);
       if (nodeLevels) setNodeLevels(nodeLevels);
+      if (distances) setDijkstraDist(distances);
     };
 
     try {
@@ -273,6 +277,7 @@ const GraphVisualizer = () => {
     setCurrentNode(null);
     setHighlightedEdges([]);
     setNodeLevels(new Map()); 
+    setDijkstraDistances(new Map());
   };
 
   return (
