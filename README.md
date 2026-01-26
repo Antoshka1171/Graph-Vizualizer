@@ -6,9 +6,11 @@ An interactive application for creating and visualizing graph algorithms.
 
 ## Description
 
-Graph Visualizer is an educational application built with **React** and **HTML Canvas** that allows users to visually construct graphs and observe how different algorithms operate on them in real time. Users can add nodes and edges, assign weights, select start and end nodes, and run algorithms such as BFS, DFS, and Dijkstra’s shortest path algorithm with animated updates.
+Graphs are one of my favorite data structures in computer science and their algorithms and applications fascinate me. Because of this I've decided to develop a tool to vizualize various graph alogorithms so other computer science students could have a easier time understanding the concepts. 
 
-The goal of this project is to make abstract graph concepts easier to understand by showing algorithm behavior visually, including traversal order, visited nodes, shortest-path distances, and highlighted paths or edges.
+I built Graph Visualizer with React and Javascript and users can creating and visualizing graph algorithms. Users can add nodes and edges, assign weights, select start and end nodes, and run algorithms such as BFS, DFS, and Dijkstra’s shortest path algorithm with animated updates.
+
+Still work in progess and hope to add more algorithms and help vizualize finite state machines as well. 
 
 ---
 
